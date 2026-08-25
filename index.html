@@ -1,0 +1,1724 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>San Antonio Turismo Rural | Mercedes, Corrientes</title>
+
+<meta name="description"
+content="San Antonio Turismo Rural. Naturaleza, tranquilidad, piscina, cabalgatas y experiencias de campo en Mercedes, Corrientes.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+--green:#173c29;
+--green2:#28583e;
+--cream:#f5f1e8;
+--cream2:#e8dfcd;
+--gold:#c7a568;
+--dark:#132219;
+--gray:#687269;
+--white:#fff;
+--shadow:0 20px 60px rgba(0,0,0,.12);
+--radius:24px;
+}
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+html{
+scroll-behavior:smooth;
+}
+
+body{
+font-family:"DM Sans",sans-serif;
+background:var(--cream);
+color:var(--dark);
+overflow-x:hidden;
+}
+
+a{
+text-decoration:none;
+color:inherit;
+}
+
+img{
+width:100%;
+display:block;
+object-fit:cover;
+}
+
+.container{
+width:min(1250px,90%);
+margin:auto;
+}
+
+section{
+padding:110px 0;
+}
+
+/* LOADER */
+
+.loader{
+position:fixed;
+inset:0;
+background:var(--green);
+display:flex;
+align-items:center;
+justify-content:center;
+z-index:9999;
+transition:.7s;
+}
+
+.loader.hide{
+opacity:0;
+visibility:hidden;
+}
+
+.loader-circle{
+width:70px;
+height:70px;
+border:1px solid rgba(255,255,255,.5);
+border-radius:50%;
+display:grid;
+place-items:center;
+font-family:"Playfair Display";
+font-size:28px;
+color:white;
+}
+
+/* NAV */
+
+header{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+z-index:1000;
+padding:22px 5%;
+transition:.4s;
+}
+
+header.scrolled{
+background:rgba(23,60,41,.94);
+backdrop-filter:blur(15px);
+padding:13px 5%;
+}
+
+.nav{
+max-width:1400px;
+margin:auto;
+display:flex;
+align-items:center;
+justify-content:space-between;
+}
+
+.logo{
+display:flex;
+align-items:center;
+gap:12px;
+color:white;
+}
+
+.logo-icon{
+width:45px;
+height:45px;
+border:1px solid rgba(255,255,255,.6);
+border-radius:50%;
+display:grid;
+place-items:center;
+font-family:"Playfair Display";
+}
+
+.logo strong{
+font-family:"Playfair Display";
+display:block;
+font-size:18px;
+}
+
+.logo span{
+font-size:9px;
+letter-spacing:2px;
+text-transform:uppercase;
+opacity:.7;
+}
+
+.nav-links{
+display:flex;
+gap:30px;
+align-items:center;
+color:white;
+font-size:14px;
+}
+
+.nav-links a{
+opacity:.85;
+transition:.3s;
+}
+
+.nav-links a:hover{
+opacity:1;
+color:var(--gold);
+}
+
+.nav-button{
+border:1px solid rgba(255,255,255,.4);
+padding:12px 20px;
+border-radius:50px;
+}
+
+.menu{
+display:none;
+background:none;
+border:0;
+color:white;
+font-size:28px;
+}
+
+/* HERO */
+
+.hero{
+height:100vh;
+min-height:700px;
+position:relative;
+display:flex;
+align-items:flex-end;
+padding:0 5% 90px;
+color:white;
+
+background:
+linear-gradient(90deg,rgba(7,26,15,.82),rgba(7,26,15,.2)),
+url("https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=2200&q=90")
+center/cover;
+}
+
+.hero:after{
+content:"";
+position:absolute;
+inset:0;
+background:linear-gradient(0deg,rgba(5,20,11,.72),transparent 65%);
+}
+
+.hero-content{
+position:relative;
+z-index:2;
+max-width:850px;
+}
+
+.eyebrow{
+display:flex;
+align-items:center;
+gap:10px;
+font-size:11px;
+letter-spacing:3px;
+text-transform:uppercase;
+color:#e3cf9b;
+margin-bottom:22px;
+}
+
+.eyebrow:before{
+content:"";
+width:35px;
+height:1px;
+background:#e3cf9b;
+}
+
+.hero h1{
+font-family:"Playfair Display";
+font-size:clamp(55px,8vw,105px);
+font-weight:500;
+line-height:.9;
+}
+
+.hero h1 em{
+color:#dfc58c;
+}
+
+.hero p{
+font-size:17px;
+line-height:1.8;
+max-width:620px;
+margin:28px 0;
+color:rgba(255,255,255,.82);
+}
+
+.buttons{
+display:flex;
+gap:12px;
+flex-wrap:wrap;
+}
+
+.btn{
+display:inline-flex;
+align-items:center;
+justify-content:center;
+gap:9px;
+padding:15px 25px;
+border-radius:50px;
+font-size:14px;
+font-weight:700;
+transition:.3s;
+}
+
+.btn-primary{
+background:#dfc38a;
+color:#173c29;
+}
+
+.btn-primary:hover{
+transform:translateY(-3px);
+box-shadow:0 15px 30px rgba(0,0,0,.2);
+}
+
+.btn-light{
+border:1px solid rgba(255,255,255,.5);
+color:white;
+}
+
+.btn-light:hover{
+background:white;
+color:var(--green);
+}
+
+/* TITLES */
+
+.label{
+font-size:11px;
+letter-spacing:3px;
+text-transform:uppercase;
+color:var(--green2);
+font-weight:700;
+margin-bottom:16px;
+}
+
+.title{
+font-family:"Playfair Display";
+font-weight:500;
+font-size:clamp(40px,5vw,68px);
+line-height:1.05;
+}
+
+.title em{
+color:var(--green2);
+}
+
+/* INTRO */
+
+.intro{
+display:grid;
+grid-template-columns:1fr 1.2fr;
+gap:100px;
+align-items:center;
+}
+
+.intro-text{
+color:var(--gray);
+font-size:17px;
+line-height:1.9;
+}
+
+.intro-text p+p{
+margin-top:20px;
+}
+
+.stats{
+display:flex;
+gap:45px;
+margin-top:35px;
+padding-top:30px;
+border-top:1px solid #d5ccba;
+}
+
+.stat strong{
+font-family:"Playfair Display";
+font-size:31px;
+display:block;
+color:var(--green);
+}
+
+.stat span{
+font-size:10px;
+text-transform:uppercase;
+letter-spacing:1px;
+color:var(--gray);
+}
+
+/* EXPERIENCES */
+
+.experiences{
+background:var(--green);
+color:white;
+}
+
+.experiences .label{
+color:#d9c28c;
+}
+
+.experience-header{
+display:flex;
+justify-content:space-between;
+align-items:end;
+gap:40px;
+margin-bottom:55px;
+}
+
+.experience-header p{
+max-width:400px;
+color:rgba(255,255,255,.65);
+line-height:1.7;
+}
+
+.experience-grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:20px;
+}
+
+.card{
+height:450px;
+position:relative;
+border-radius:var(--radius);
+overflow:hidden;
+}
+
+.card img{
+height:100%;
+transition:.7s;
+}
+
+.card:hover img{
+transform:scale(1.08);
+}
+
+.card:after{
+content:"";
+position:absolute;
+inset:0;
+background:linear-gradient(0deg,rgba(0,0,0,.8),transparent 65%);
+}
+
+.card-content{
+position:absolute;
+bottom:0;
+left:0;
+padding:30px;
+z-index:2;
+}
+
+.card-number{
+color:#d8bf85;
+font-family:"Playfair Display";
+}
+
+.card h3{
+font-family:"Playfair Display";
+font-size:32px;
+margin:8px 0;
+}
+
+.card p{
+font-size:14px;
+line-height:1.6;
+color:rgba(255,255,255,.75);
+}
+
+/* ALOJAMIENTO */
+
+.stay{
+display:grid;
+grid-template-columns:1.1fr 1fr;
+gap:80px;
+align-items:center;
+}
+
+.stay-image{
+height:620px;
+border-radius:var(--radius);
+overflow:hidden;
+position:relative;
+}
+
+.stay-image img{
+height:100%;
+}
+
+.badge{
+position:absolute;
+bottom:25px;
+left:25px;
+background:rgba(255,255,255,.93);
+padding:18px 22px;
+border-radius:18px;
+}
+
+.badge strong{
+display:block;
+font-family:"Playfair Display";
+font-size:24px;
+color:var(--green);
+}
+
+.badge span{
+font-size:10px;
+text-transform:uppercase;
+letter-spacing:1px;
+}
+
+.stay-text p{
+color:var(--gray);
+line-height:1.8;
+margin:25px 0;
+}
+
+.features{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:13px;
+margin:30px 0;
+}
+
+.feature{
+background:white;
+border-radius:17px;
+padding:19px;
+display:flex;
+gap:13px;
+align-items:center;
+box-shadow:0 5px 20px rgba(0,0,0,.04);
+}
+
+.feature-icon{
+font-size:24px;
+}
+
+.feature span{
+font-size:13px;
+font-weight:600;
+}
+
+/* GALLERY */
+
+.gallery-section{
+padding-top:10px;
+}
+
+.gallery-head{
+display:flex;
+justify-content:space-between;
+align-items:end;
+margin-bottom:40px;
+}
+
+.gallery{
+display:grid;
+grid-template-columns:2fr 1fr 1fr;
+grid-template-rows:270px 270px;
+gap:12px;
+}
+
+.gallery-item{
+overflow:hidden;
+border-radius:18px;
+position:relative;
+}
+
+.gallery-item:first-child{
+grid-row:span 2;
+}
+
+.gallery-item img{
+height:100%;
+transition:.6s;
+}
+
+.gallery-item:hover img{
+transform:scale(1.06);
+}
+
+/* NATURE */
+
+.nature{
+background:var(--cream2);
+}
+
+.nature-grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:80px;
+align-items:center;
+}
+
+.nature-image{
+height:600px;
+border-radius:var(--radius);
+overflow:hidden;
+}
+
+.nature-image img{
+height:100%;
+}
+
+.nature-text p{
+color:var(--gray);
+line-height:1.9;
+margin:25px 0;
+}
+
+.nature-list{
+display:flex;
+flex-direction:column;
+gap:14px;
+}
+
+.nature-item{
+display:flex;
+align-items:center;
+gap:15px;
+padding:15px 0;
+border-bottom:1px solid rgba(23,60,41,.15);
+}
+
+.nature-icon{
+width:42px;
+height:42px;
+border-radius:50%;
+background:var(--green);
+color:white;
+display:grid;
+place-items:center;
+}
+
+/* BOOKING */
+
+.booking{
+background:var(--green);
+color:white;
+text-align:center;
+}
+
+.booking .label{
+color:#d9c28c;
+}
+
+.booking p{
+max-width:650px;
+margin:25px auto 35px;
+color:rgba(255,255,255,.68);
+line-height:1.8;
+}
+
+.booking-box{
+max-width:900px;
+margin:auto;
+background:rgba(255,255,255,.07);
+border:1px solid rgba(255,255,255,.12);
+border-radius:25px;
+padding:20px;
+display:grid;
+grid-template-columns:repeat(3,1fr);
+}
+
+.booking-item{
+padding:22px;
+border-right:1px solid rgba(255,255,255,.12);
+}
+
+.booking-item:last-child{
+border:0;
+}
+
+.booking-item strong{
+font-family:"Playfair Display";
+font-size:23px;
+display:block;
+margin-bottom:7px;
+}
+
+.booking-item span{
+font-size:10px;
+letter-spacing:1px;
+text-transform:uppercase;
+color:rgba(255,255,255,.5);
+}
+
+/* LOCATION */
+
+.location{
+display:grid;
+grid-template-columns:1fr 1fr;
+}
+
+.location-info{
+padding:100px 12%;
+background:#eee6d5;
+}
+
+.location-info p{
+color:var(--gray);
+line-height:1.8;
+margin:25px 0;
+}
+
+.details{
+display:flex;
+flex-direction:column;
+gap:18px;
+margin-top:30px;
+}
+
+.detail{
+display:flex;
+gap:15px;
+}
+
+.detail-icon{
+font-size:20px;
+}
+
+.detail strong{
+display:block;
+font-size:14px;
+}
+
+.detail span{
+font-size:13px;
+color:var(--gray);
+}
+
+.map{
+min-height:550px;
+background:
+linear-gradient(rgba(23,60,41,.3),rgba(23,60,41,.3)),
+url("https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=1800&q=80")
+center/cover;
+display:flex;
+align-items:center;
+justify-content:center;
+}
+
+.map-card{
+background:white;
+width:min(340px,85%);
+padding:30px;
+border-radius:20px;
+box-shadow:var(--shadow);
+}
+
+.map-card h3{
+font-family:"Playfair Display";
+font-size:27px;
+margin-bottom:10px;
+}
+
+.map-card p{
+font-size:13px;
+color:var(--gray);
+line-height:1.7;
+margin-bottom:18px;
+}
+
+/* FOOTER */
+
+footer{
+background:#0e2519;
+color:white;
+padding:70px 0 25px;
+}
+
+.footer-grid{
+display:grid;
+grid-template-columns:2fr 1fr 1fr;
+gap:60px;
+}
+
+.footer-brand h2{
+font-family:"Playfair Display";
+font-size:32px;
+}
+
+.footer-brand p{
+color:rgba(255,255,255,.55);
+max-width:450px;
+line-height:1.7;
+margin-top:15px;
+}
+
+footer h4{
+margin-bottom:18px;
+}
+
+footer ul{
+list-style:none;
+display:flex;
+flex-direction:column;
+gap:11px;
+}
+
+footer li{
+font-size:14px;
+color:rgba(255,255,255,.55);
+}
+
+.footer-bottom{
+border-top:1px solid rgba(255,255,255,.1);
+margin-top:55px;
+padding-top:20px;
+display:flex;
+justify-content:space-between;
+color:rgba(255,255,255,.4);
+font-size:12px;
+}
+
+/* WHATSAPP */
+
+.whatsapp{
+position:fixed;
+right:22px;
+bottom:22px;
+width:62px;
+height:62px;
+border-radius:50%;
+background:#25d366;
+display:grid;
+place-items:center;
+color:white;
+font-size:28px;
+z-index:999;
+box-shadow:0 10px 30px rgba(0,0,0,.25);
+transition:.3s;
+}
+
+.whatsapp:hover{
+transform:scale(1.08);
+}
+
+/* RESPONSIVE */
+
+@media(max-width:900px){
+
+section{
+padding:80px 0;
+}
+
+.nav-links{
+display:none;
+}
+
+.menu{
+display:block;
+}
+
+.nav-links.active{
+display:flex;
+position:absolute;
+top:75px;
+left:5%;
+right:5%;
+background:var(--green);
+padding:25px;
+border-radius:20px;
+flex-direction:column;
+align-items:flex-start;
+box-shadow:var(--shadow);
+}
+
+.hero{
+padding:0 7% 70px;
+}
+
+.hero h1{
+font-size:58px;
+}
+
+.intro,
+.stay,
+.nature-grid,
+.location{
+grid-template-columns:1fr;
+}
+
+.intro,
+.stay,
+.nature-grid{
+gap:45px;
+}
+
+.experience-grid{
+grid-template-columns:1fr;
+}
+
+.card{
+height:400px;
+}
+
+.experience-header{
+display:block;
+}
+
+.experience-header p{
+margin-top:20px;
+}
+
+.stay-image,
+.nature-image{
+height:450px;
+}
+
+.gallery{
+grid-template-columns:1fr 1fr;
+grid-template-rows:250px 250px 250px;
+}
+
+.gallery-item:first-child{
+grid-row:auto;
+grid-column:span 2;
+}
+
+.booking-box{
+grid-template-columns:1fr;
+}
+
+.booking-item{
+border-right:0;
+border-bottom:1px solid rgba(255,255,255,.12);
+}
+
+.booking-item:last-child{
+border-bottom:0;
+}
+
+.location-info{
+padding:80px 7%;
+}
+
+.map{
+min-height:400px;
+}
+
+.footer-grid{
+grid-template-columns:1fr;
+gap:35px;
+}
+
+.footer-bottom{
+flex-direction:column;
+gap:10px;
+}
+
+}
+
+@media(max-width:550px){
+
+.hero{
+min-height:750px;
+}
+
+.hero h1{
+font-size:51px;
+}
+
+.hero p{
+font-size:15px;
+}
+
+.stats{
+gap:20px;
+}
+
+.stat strong{
+font-size:26px;
+}
+
+.features{
+grid-template-columns:1fr;
+}
+
+.gallery{
+display:grid;
+grid-template-columns:1fr;
+grid-template-rows:260px 200px 200px 200px;
+}
+
+.gallery-item:first-child{
+grid-column:auto;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- LOADER -->
+
+<div class="loader" id="loader">
+<div class="loader-circle">SA</div>
+</div>
+
+
+<!-- HEADER -->
+
+<header id="header">
+
+<div class="nav">
+
+<a href="#inicio" class="logo">
+
+<div class="logo-icon">SA</div>
+
+<div class="logo-text">
+<strong>San Antonio</strong>
+<span>Turismo Rural</span>
+</div>
+
+</a>
+
+<nav class="nav-links" id="navLinks">
+
+<a href="#experiencias">Experiencias</a>
+<a href="#alojamiento">Alojamiento</a>
+<a href="#galeria">Galería</a>
+<a href="#ubicacion">Ubicación</a>
+
+<a class="nav-button"
+href="https://wa.me/5493773404994?text=Hola%20San%20Antonio%20Turismo%20Rural%2C%20quiero%20consultar%20disponibilidad."
+target="_blank">
+Reservar
+</a>
+
+</nav>
+
+<button class="menu" id="menu">☰</button>
+
+</div>
+
+</header>
+
+
+<!-- HERO -->
+
+<section class="hero" id="inicio">
+
+<div class="hero-content">
+
+<div class="eyebrow">
+Mercedes · Corrientes
+</div>
+
+<h1>
+Viví el campo.<br>
+Sentí la <em>naturaleza.</em>
+</h1>
+
+<p>
+Una experiencia de turismo rural para desconectarte de la rutina,
+disfrutar de la tranquilidad y conectar con la naturaleza.
+</p>
+
+<div class="buttons">
+
+<a class="btn btn-primary"
+href="https://wa.me/5493773404994?text=Hola%20San%20Antonio%20Turismo%20Rural%2C%20quiero%20consultar%20disponibilidad."
+target="_blank">
+📲 Consultar disponibilidad
+</a>
+
+<a class="btn btn-light" href="#experiencias">
+Descubrir experiencias ↓
+</a>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- INTRO -->
+
+<section>
+
+<div class="container intro">
+
+<div>
+
+<div class="label">San Antonio</div>
+
+<h2 class="title">
+Una pausa para volver a lo <em>simple.</em>
+</h2>
+
+</div>
+
+<div class="intro-text">
+
+<p>
+San Antonio Turismo Rural te invita a disfrutar una experiencia
+auténtica en el campo, rodeado de naturaleza, tranquilidad y
+espacios pensados para descansar.
+</p>
+
+<p>
+Un lugar donde podés disfrutar de la piscina, realizar cabalgatas,
+conocer la vida rural y pasar unos días lejos del ruido de la ciudad.
+</p>
+
+<div class="stats">
+
+<div class="stat">
+<strong>4</strong>
+<span>Huéspedes</span>
+</div>
+
+<div class="stat">
+<strong>1</strong>
+<span>Habitación</span>
+</div>
+
+<div class="stat">
+<strong>3</strong>
+<span>Camas</span>
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- EXPERIENCIAS -->
+
+<section class="experiences" id="experiencias">
+
+<div class="container">
+
+<div class="experience-header">
+
+<div>
+
+<div class="label">Experiencias</div>
+
+<h2 class="title">
+Mucho más que un lugar para dormir.
+</h2>
+
+</div>
+
+<p>
+Naturaleza, campo y actividades para disfrutar
+cada momento de tu estadía.
+</p>
+
+</div>
+
+
+<div class="experience-grid">
+
+<article class="card">
+
+<img src="https://images.unsplash.com/photo-1553284965-83fd3e82fa5a?auto=format&fit=crop&w=1000&q=85">
+
+<div class="card-content">
+
+<div class="card-number">01</div>
+
+<h3>Cabalgatas</h3>
+
+<p>
+Recorré el entorno rural a caballo y disfrutá
+la naturaleza desde otra perspectiva.
+</p>
+
+</div>
+
+</article>
+
+
+<article class="card">
+
+<img src="https://images.unsplash.com/photo-1572331165267-854da2b10ccc?auto=format&fit=crop&w=1000&q=85">
+
+<div class="card-content">
+
+<div class="card-number">02</div>
+
+<h3>Piscina</h3>
+
+<p>
+Un espacio para refrescarte, descansar y
+disfrutar de los días de verano.
+</p>
+
+</div>
+
+</article>
+
+
+<article class="card">
+
+<img src="https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=1000&q=85">
+
+<div class="card-content">
+
+<div class="card-number">03</div>
+
+<h3>Vida de campo</h3>
+
+<p>
+Conectá con la tranquilidad y las experiencias
+auténticas de la vida rural.
+</p>
+
+</div>
+
+</article>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- ALOJAMIENTO -->
+
+<section id="alojamiento">
+
+<div class="container stay">
+
+<div class="stay-image">
+
+<img src="https://images.unsplash.com/photo-1601918774946-25832a4be0d6?auto=format&fit=crop&w=1200&q=90">
+
+<div class="badge">
+
+<strong>Hasta 4 huéspedes</strong>
+<span>Una experiencia privada y tranquila</span>
+
+</div>
+
+</div>
+
+
+<div class="stay-text">
+
+<div class="label">Alojamiento</div>
+
+<h2 class="title">
+Tu lugar para <em>desconectar.</em>
+</h2>
+
+<p>
+El alojamiento está pensado para disfrutar una estadía
+cómoda y tranquila, rodeado por el paisaje rural de Mercedes.
+</p>
+
+<div class="features">
+
+<div class="feature">
+<div class="feature-icon">🛏️</div>
+<span>1 habitación</span>
+</div>
+
+<div class="feature">
+<div class="feature-icon">🛌</div>
+<span>3 camas</span>
+</div>
+
+<div class="feature">
+<div class="feature-icon">🚿</div>
+<span>1 baño</span>
+</div>
+
+<div class="feature">
+<div class="feature-icon">🏊</div>
+<span>Piscina</span>
+</div>
+
+<div class="feature">
+<div class="feature-icon">❄️</div>
+<span>Aire acondicionado</span>
+</div>
+
+<div class="feature">
+<div class="feature-icon">📶</div>
+<span>Wi-Fi</span>
+</div>
+
+<div class="feature">
+<div class="feature-icon">🚗</div>
+<span>Estacionamiento</span>
+</div>
+
+<div class="feature">
+<div class="feature-icon">🐎</div>
+<span>Cabalgatas</span>
+</div>
+
+</div>
+
+<a class="btn btn-primary"
+href="https://wa.me/5493773404994?text=Hola%20San%20Antonio%2C%20quiero%20consultar%20precios%20y%20disponibilidad."
+target="_blank">
+Consultar tarifas
+</a>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- GALERÍA -->
+
+<section class="gallery-section" id="galeria">
+
+<div class="container">
+
+<div class="gallery-head">
+
+<div>
+
+<div class="label">Galería</div>
+
+<h2 class="title">
+Descubrí San Antonio.
+</h2>
+
+</div>
+
+</div>
+
+
+<div class="gallery">
+
+<div class="gallery-item">
+
+<img src="https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=1400&q=90">
+
+</div>
+
+<div class="gallery-item">
+
+<img src="https://images.unsplash.com/photo-1553284965-83fd3e82fa5a?auto=format&fit=crop&w=900&q=85">
+
+</div>
+
+<div class="gallery-item">
+
+<img src="https://images.unsplash.com/photo-1572331165267-854da2b10ccc?auto=format&fit=crop&w=900&q=85">
+
+</div>
+
+<div class="gallery-item">
+
+<img src="https://images.unsplash.com/photo-1601918774946-25832a4be0d6?auto=format&fit=crop&w=900&q=85">
+
+</div>
+
+<div class="gallery-item">
+
+<img src="https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=900&q=85">
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- NATURALEZA -->
+
+<section class="nature">
+
+<div class="container nature-grid">
+
+<div class="nature-image">
+
+<img src="https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1200&q=90">
+
+</div>
+
+
+<div class="nature-text">
+
+<div class="label">Naturaleza</div>
+
+<h2 class="title">
+Respirá aire puro. <em>Viví despacio.</em>
+</h2>
+
+<p>
+La experiencia de San Antonio está pensada para quienes
+buscan tranquilidad, espacios verdes y conexión con el
+entorno natural.
+</p>
+
+<div class="nature-list">
+
+<div class="nature-item">
+
+<div class="nature-icon">🌿</div>
+
+<div>
+<strong>Entorno natural</strong>
+<br>
+<span>Espacios verdes y tranquilidad.</span>
+</div>
+
+</div>
+
+<div class="nature-item">
+
+<div class="nature-icon">🐎</div>
+
+<div>
+<strong>Experiencias rurales</strong>
+<br>
+<span>Cabalgatas y actividades de campo.</span>
+</div>
+
+</div>
+
+<div class="nature-item">
+
+<div class="nature-icon">☀️</div>
+
+<div>
+<strong>Descanso</strong>
+<br>
+<span>Un lugar para desconectar.</span>
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- RESERVAS -->
+
+<section class="booking">
+
+<div class="container">
+
+<div class="label">Reservas</div>
+
+<h2 class="title">
+¿Listo para vivir la experiencia?
+</h2>
+
+<p>
+Consultá disponibilidad, tarifas y fechas directamente
+con San Antonio Turismo Rural.
+</p>
+
+<a class="btn btn-primary"
+href="https://wa.me/5493773404994?text=Hola%20San%20Antonio%20Turismo%20Rural%2C%20quiero%20consultar%20disponibilidad%20y%20tarifas."
+target="_blank">
+📲 Consultar por WhatsApp
+</a>
+
+
+<div class="booking-box">
+
+<div class="booking-item">
+
+<strong>Hasta 4</strong>
+<span>Huéspedes</span>
+
+</div>
+
+<div class="booking-item">
+
+<strong>1</strong>
+<span>Habitación</span>
+
+</div>
+
+<div class="booking-item">
+
+<strong>Consultar</strong>
+<span>Tarifas</span>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- UBICACIÓN -->
+
+<section id="ubicacion" style="padding:0">
+
+<div class="location">
+
+<div class="location-info">
+
+<div class="label">Ubicación</div>
+
+<h2 class="title">
+Mercedes, <em>Corrientes.</em>
+</h2>
+
+<p>
+San Antonio Turismo Rural se encuentra en un entorno
+rural de Mercedes, Corrientes, ideal para disfrutar
+de la tranquilidad del campo.
+</p>
+
+<div class="details">
+
+<div class="detail">
+
+<div class="detail-icon">📍</div>
+
+<div>
+
+<strong>Dirección</strong>
+
+<span>
+Ruta Nacional 119 km 85<br>
+Mercedes, Corrientes, Argentina
+</span>
+
+</div>
+
+</div>
+
+
+<div class="detail">
+
+<div class="detail-icon">📞</div>
+
+<div>
+
+<strong>Teléfono</strong>
+
+<span>+54 9 3773 404994</span>
+
+</div>
+
+</div>
+
+
+<div class="detail">
+
+<div class="detail-icon">📱</div>
+
+<div>
+
+<strong>Instagram</strong>
+
+<span>@sanantonioturismo</span>
+
+</div>
+
+</div>
+
+</div>
+
+<br>
+
+<a
+class="btn btn-primary"
+href="https://www.google.com/maps/search/?api=1&query=Ruta+Nacional+119+km+85+Mercedes+Corrientes"
+target="_blank">
+📍 Ver ubicación
+</a>
+
+</div>
+
+
+<div class="map">
+
+<div class="map-card">
+
+<h3>San Antonio</h3>
+
+<p>
+Ruta Nacional 119 km 85<br>
+Mercedes, Corrientes
+</p>
+
+<a
+class="btn btn-primary"
+href="https://www.google.com/maps/search/?api=1&query=Ruta+Nacional+119+km+85+Mercedes+Corrientes"
+target="_blank">
+Abrir Google Maps
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+<div class="container">
+
+<div class="footer-grid">
+
+<div class="footer-brand">
+
+<h2>San Antonio</h2>
+
+<p>
+Turismo rural, naturaleza y tranquilidad
+en Mercedes, Corrientes.
+</p>
+
+</div>
+
+
+<div>
+
+<h4>Explorá</h4>
+
+<ul>
+
+<li><a href="#experiencias">Experiencias</a></li>
+<li><a href="#alojamiento">Alojamiento</a></li>
+<li><a href="#galeria">Galería</a></li>
+<li><a href="#ubicacion">Ubicación</a></li>
+
+</ul>
+
+</div>
+
+
+<div>
+
+<h4>Contacto</h4>
+
+<ul>
+
+<li>+54 9 3773 404994</li>
+<li>@sanantonioturismo</li>
+<li>Mercedes, Corrientes</li>
+
+</ul>
+
+</div>
+
+</div>
+
+
+<div class="footer-bottom">
+
+<span>© 2026 San Antonio Turismo Rural</span>
+
+<span>Todos los derechos reservados.</span>
+
+</div>
+
+</div>
+
+</footer>
+
+
+<!-- WHATSAPP -->
+
+<a
+class="whatsapp"
+href="https://wa.me/5493773404994?text=Hola%20San%20Antonio%20Turismo%20Rural%2C%20quiero%20consultar%20disponibilidad."
+target="_blank"
+aria-label="WhatsApp">
+<svg width="29" height="29" viewBox="0 0 24 24" fill="white">
+<path d="M20.52 3.48A11.87 11.87 0 0 0 12.08 0C5.52 0 .18 5.34.18 11.9c0 2.1.55 4.15 1.6 5.95L.1 24l6.3-1.65a11.9 11.9 0 0 0 5.68 1.45h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.47-8.42zM12.09 21.8a9.86 9.86 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.64-.23-.38a9.85 9.85 0 0 1-1.51-5.27c0-5.46 4.44-9.9 9.91-9.9 2.65 0 5.14 1.03 7.01 2.91a9.85 9.85 0 0 1 2.9 7c0 5.47-4.45 9.89-9.95 9.89zm5.43-7.41c-.3-.15-1.78-.88-2.06-.98-.28-.1-.48-.15-.68.15-.2.3-.78.98-.95 1.18-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.38-1.47-.88-.79-1.47-1.76-1.64-2.06-.17-.3-.02-.46.13-.61.14-.14.3-.35.45-.53.15-.18.2-.3.3-.5.1-.2.05-.38-.03-.53-.07-.15-.68-1.64-.93-2.25-.24-.59-.49-.51-.68-.52h-.58c-.2 0-.53.07-.8.38-.28.3-1.05 1.03-1.05 2.51s1.08 2.91 1.23 3.11c.15.2 2.13 3.25 5.16 4.56.72.31 1.28.5 1.72.64.72.23 1.38.2 1.9.12.58-.09 1.78-.73 2.03-1.44.25-.71.25-1.32.18-1.44-.08-.13-.28-.2-.58-.35z"/>
+</svg>
+</a>
+
+
+<script>
+
+/* LOADER */
+
+window.addEventListener("load",()=>{
+
+setTimeout(()=>{
+
+document.getElementById("loader").classList.add("hide");
+
+},700);
+
+});
+
+
+/* HEADER */
+
+const header=document.getElementById("header");
+
+window.addEventListener("scroll",()=>{
+
+if(window.scrollY>40){
+
+header.classList.add("scrolled");
+
+}else{
+
+header.classList.remove("scrolled");
+
+}
+
+});
+
+
+/* MOBILE MENU */
+
+const menu=document.getElementById("menu");
+const nav=document.getElementById("navLinks");
+
+menu.addEventListener("click",()=>{
+
+nav.classList.toggle("active");
+
+});
+
+
+/* CLOSE MOBILE MENU */
+
+document.querySelectorAll(".nav-links a").forEach(link=>{
+
+link.addEventListener("click",()=>{
+
+nav.classList.remove("active");
+
+});
+
+});
+
+</script>
+
+</body>
+  </html>
